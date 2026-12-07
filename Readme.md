@@ -8,7 +8,7 @@ Personal portfolio for Anupam Uppuluri, Site Reliability Engineer / DevOps Engin
 - `Anupam-about.html` — full profile with complete role history.
 - `styles.css` — shared design system (dark theme, responsive down to small mobile).
 - `js/scripts.js` — vanilla JS: mobile navigation, scroll state, reveal animations, active section highlighting.
-- `assets/Anupam_Uppuluri_Resume.pdf` — downloadable résumé.
+- `assets/Anupam_Uppuluri_Resume.pdf` — downloadable resume.
 
 ## Editing content
 
