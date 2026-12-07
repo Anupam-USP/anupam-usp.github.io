@@ -15,6 +15,7 @@ Personal portfolio for Anupam Uppuluri, Site Reliability Engineer / DevOps Engin
 - Experience milestones expand as `<details>` elements, so they work with the keyboard and without JavaScript.
 - Skills are buttons that highlight the matching experience milestones and project.
 - The project card opens build notes; the "How it runs" steps and the Azure component map are clickable.
+- The contact email has a copy-to-clipboard button with an inline confirmation, and the console link focuses the shell input.
 - `prefers-reduced-motion` disables the typing effect and decorative motion.
 - `assets/Anupam_Uppuluri_Resume.pdf` — downloadable resume.
 

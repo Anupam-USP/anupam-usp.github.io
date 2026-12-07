@@ -2541,3 +2541,263 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; }
 }
+
+/* =========================================================
+   Contact finale
+   ========================================================= */
+.contact-finale {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(30px, 5vw, 76px);
+  padding-top: clamp(28px, 4vw, 48px);
+  border-top: 1px solid var(--border-strong);
+}
+
+.contact-finale.is-visible .contact-intro {
+  animation: contact-rise 0.62s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.contact-finale.is-visible .contact-channels {
+  animation: contact-rise 0.62s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both;
+}
+
+.contact-finale.is-visible .contact-closing {
+  animation: contact-rise 0.62s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+}
+
+@keyframes contact-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.contact-intro .kicker { margin-bottom: 16px; }
+
+.contact-intro h2 {
+  max-width: 17ch;
+  font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.contact-lede {
+  margin-top: 20px;
+  max-width: 46ch;
+  line-height: 1.72;
+  color: var(--muted-strong);
+}
+
+.contact-status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-top: 28px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2.4s ease-out infinite;
+}
+
+.contact-channels { display: grid; align-content: start; }
+
+.channel-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact-email-block {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+  margin-top: 10px;
+}
+
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 2.1vw, 1.42rem);
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-email-icon {
+  width: 0.82em;
+  height: 0.82em;
+  color: var(--muted);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-email:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.contact-email:hover .contact-email-icon {
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted-strong);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.copy-button:hover {
+  color: var(--accent);
+  border-color: var(--border-strong);
+}
+
+.copy-button.is-copied {
+  color: var(--green);
+  border-color: var(--green);
+  background: rgba(52, 211, 153, 0.08);
+}
+
+.copy-button.is-copied [data-copy-label]::before { content: "✓ "; }
+
+.copy-status {
+  min-height: 1.2em;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--green);
+}
+
+.copy-status.is-error { color: var(--danger); }
+
+.channel-row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  transition: padding-left 0.22s ease, border-color 0.22s ease;
+}
+
+.channel-row:hover {
+  padding-left: 8px;
+  border-color: var(--border-strong);
+}
+
+.channel-name { font-size: 0.98rem; font-weight: 600; }
+
+.channel-handle {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.channel-row svg {
+  width: 0.95em;
+  color: var(--muted);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.channel-row:hover svg {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+.contact-closing {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px 28px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+
+.contact-closing .contact-signoff {
+  margin-top: 0;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--muted-strong);
+}
+
+.contact-console-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+  transition: color 0.18s ease;
+}
+
+.contact-console-link:hover { color: var(--accent); }
+
+.contact-console-link kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--muted-strong);
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.contact-console-link:hover kbd {
+  color: var(--accent);
+  border-color: var(--border-strong);
+}
+
+@media (max-width: 900px) {
+  .contact-finale { grid-template-columns: minmax(0, 1fr); }
+  .contact-channels { margin-top: 6px; }
+}
+
+@media (max-width: 560px) {
+  .channel-row { grid-template-columns: 80px minmax(0, 1fr) auto; gap: 10px; }
+  .contact-closing { flex-direction: column; align-items: flex-start; }
+  .contact-status { font-size: 0.62rem; letter-spacing: 0.05em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-finale.is-visible .contact-intro,
+  .contact-finale.is-visible .contact-channels,
+  .contact-finale.is-visible .contact-closing {
+    animation: none;
+  }
+}

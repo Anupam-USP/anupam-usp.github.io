@@ -857,4 +857,87 @@
     });
   })();
 
+  /* ---------------------------------------------------------
+     Contact — copy email + console shortcut
+     --------------------------------------------------------- */
+  (function initContact() {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll(".copy-button[data-copy]"));
+    var status = document.getElementById("copy-status");
+
+    function legacyCopy(text) {
+      var field = document.createElement("textarea");
+      field.value = text;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.top = "-1000px";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      var copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch (error) {
+        copied = false;
+      }
+      document.body.removeChild(field);
+      return copied;
+    }
+
+    function copy(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () {
+          return true;
+        }).catch(function () {
+          return legacyCopy(text);
+        });
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
+
+    buttons.forEach(function (button) {
+      var timer = null;
+
+      button.addEventListener("click", function () {
+        copy(button.getAttribute("data-copy") || "").then(function (copied) {
+          if (!copied) {
+            if (status) {
+              status.textContent = "Copy failed — the email link still works.";
+              status.classList.add("is-error");
+            }
+            return;
+          }
+
+          var label = button.querySelector("[data-copy-label]");
+          button.classList.add("is-copied");
+          if (label) label.textContent = "Copied";
+          button.setAttribute("aria-label", "Email address copied to clipboard");
+
+          if (status) {
+            status.classList.remove("is-error");
+            status.textContent = "Email address copied to clipboard.";
+          }
+
+          window.clearTimeout(timer);
+          timer = window.setTimeout(function () {
+            var resetLabel = button.querySelector("[data-copy-label]");
+            button.classList.remove("is-copied");
+            if (resetLabel) resetLabel.textContent = "Copy";
+            button.setAttribute("aria-label", "Copy email address to clipboard");
+            if (status) status.textContent = "";
+          }, 2400);
+        });
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll(".contact-console-link"), function (link) {
+      link.addEventListener("click", function () {
+        var field = document.getElementById("shell-command");
+        if (!field) return;
+        window.setTimeout(function () {
+          field.focus({ preventScroll: true });
+        }, 520);
+      });
+    });
+  })();
+
 })();
