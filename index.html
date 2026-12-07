@@ -24,6 +24,7 @@
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -56,6 +57,7 @@
 
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
+    <span class="hero-scan" aria-hidden="true"></span>
     <div class="container hero-inner">
       <div class="hero-copy">
         <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> SRE / DevOps Engineer · Bangalore, India</p>
@@ -91,18 +93,21 @@
             <span class="dot dot-green"></span>
             <span class="terminal-title">anupam@azure-prod: ~</span>
           </div>
-          <pre><code><span class="tk-prompt">$</span> whoami
-<span class="tk-out">anupam — site reliability engineer</span>
-
-<span class="tk-prompt">$</span> kubectl get stack -n azure
-<span class="tk-head">NAME        ROLE                 STATUS</span>
-<span class="tk-out">aks         container platform   Running</span>
-<span class="tk-out">terraform   infrastructure       Applied</span>
-<span class="tk-out">datadog     observability        Monitoring</span>
-<span class="tk-out">fastapi     automation           Serving</span>
-
-<span class="tk-prompt">$</span> echo "automate the repeatable, monitor the rest"
-<span class="tk-out">automate the repeatable, monitor the rest</span><span class="caret" aria-hidden="true"></span></code></pre>
+          <pre><code><span class="tline" style="--i:0"><span class="tk-prompt">$</span> whoami</span><span class="tline tk-out" style="--i:1">anupam — site reliability engineer</span><span class="tline" style="--i:2">&nbsp;</span><span class="tline" style="--i:3"><span class="tk-prompt">$</span> kubectl get stack -n azure</span><span class="tline tk-head" style="--i:4">NAME        ROLE                 STATUS</span><span class="tline tk-out" style="--i:5">aks         container platform   Running</span><span class="tline tk-out" style="--i:6">terraform   infrastructure       Applied</span><span class="tline tk-out" style="--i:7">datadog     observability        Monitoring</span><span class="tline tk-out" style="--i:8">fastapi     automation           Serving</span><span class="tline" style="--i:9">&nbsp;</span><span class="tline" style="--i:10"><span class="tk-prompt">$</span> echo "automate the repeatable, monitor the rest"</span><span class="tline tk-out" style="--i:11">automate the repeatable, monitor the rest<span class="caret" aria-hidden="true"></span></span></code></pre>
+        </div>
+        <div class="pipeline-card" role="img" aria-label="Illustrative CI/CD pipeline moving from commit through build, scan, deploy and observe">
+          <div class="pipeline-top">
+            <span class="pipeline-title"><span class="live-dot" aria-hidden="true"></span> ci/cd pipeline</span>
+            <span class="pipeline-env">prod</span>
+          </div>
+          <div class="pipeline-track">
+            <span class="packet" aria-hidden="true"></span>
+            <span class="pipeline-node" style="--i:0">commit</span>
+            <span class="pipeline-node" style="--i:1">build</span>
+            <span class="pipeline-node" style="--i:2">scan</span>
+            <span class="pipeline-node" style="--i:3">deploy</span>
+            <span class="pipeline-node" style="--i:4">observe</span>
+          </div>
         </div>
       </div>
     </div>
@@ -111,19 +116,19 @@
       <dl class="stat-grid reveal">
         <div class="stat">
           <dt>Provisioning time</dt>
-          <dd><span class="stat-value">−60%</span><span class="stat-note">2 hours → 40 minutes</span></dd>
+          <dd><span class="stat-value" data-count-from="0" data-count-to="60" data-count-template="−{n}%">−60%</span><span class="stat-note">2 hours → 40 minutes</span></dd>
         </div>
         <div class="stat">
           <dt>Mean time to resolution</dt>
-          <dd><span class="stat-value">−30%</span><span class="stat-note">Datadog monitoring &amp; alerting</span></dd>
+          <dd><span class="stat-value" data-count-from="0" data-count-to="30" data-count-template="−{n}%">−30%</span><span class="stat-note">Datadog monitoring &amp; alerting</span></dd>
         </div>
         <div class="stat">
           <dt>Manual RBAC effort</dt>
-          <dd><span class="stat-value">−60%</span><span class="stat-note">Access control automation</span></dd>
+          <dd><span class="stat-value" data-count-from="0" data-count-to="60" data-count-template="−{n}%">−60%</span><span class="stat-note">Access control automation</span></dd>
         </div>
         <div class="stat">
           <dt>Vulnerability reports</dt>
-          <dd><span class="stat-value">30 → 5 min</span><span class="stat-note">BlackDuck API automation</span></dd>
+          <dd><span class="stat-value" data-count-from="30" data-count-to="5" data-count-template="30 → {n} min">30 → 5 min</span><span class="stat-note">BlackDuck API automation</span></dd>
         </div>
       </dl>
     </div>

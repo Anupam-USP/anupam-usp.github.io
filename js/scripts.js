@@ -30,11 +30,22 @@
     });
   }
 
+  var progressBar = document.querySelector(".scroll-progress");
+
+  function paintProgress() {
+    if (!progressBar) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+    progressBar.style.transform = "scaleX(" + ratio + ")";
+  }
+
   function onScroll() {
     if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
+    paintProgress();
   }
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", paintProgress);
 
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
@@ -57,6 +68,39 @@
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
 
     revealItems.forEach(function (item) { revealObserver.observe(item); });
+  }
+
+  var counters = Array.prototype.slice.call(document.querySelectorAll("[data-count-to]"));
+
+  if (counters.length) {
+    var paintCounter = function (el, value) {
+      el.textContent = el.dataset.countTemplate.replace("{n}", String(value));
+    };
+
+    var runCounter = function (el) {
+      var from = Number(el.dataset.countFrom || 0);
+      var to = Number(el.dataset.countTo || 0);
+      var startedAt = Date.now();
+
+      var timer = window.setInterval(function () {
+        var progress = Math.min((Date.now() - startedAt) / 1100, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        paintCounter(el, Math.round(from + (to - from) * eased));
+        if (progress === 1) window.clearInterval(timer);
+      }, 16);
+    };
+
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      var counterObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          counterObserver.unobserve(entry.target);
+          runCounter(entry.target);
+        });
+      }, { threshold: 0.6 });
+
+      counters.forEach(function (el) { counterObserver.observe(el); });
+    }
   }
 
   var sectionLinks = Array.prototype.slice.call(
