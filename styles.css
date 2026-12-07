@@ -161,17 +161,20 @@ svg[fill="currentColor"] { fill: currentColor; stroke: none; }
 }
 
 .brand-mark {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #05101f;
-  font-weight: 800;
-  font-size: 1rem;
-  letter-spacing: -0.03em;
-  box-shadow: 0 10px 24px -12px rgba(56, 189, 248, 0.9);
+  display: block;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  transition: transform 0.22s ease;
+}
+
+.brand:hover .brand-mark,
+.brand:focus-visible .brand-mark {
+  transform: translateY(-1px) scale(1.05);
 }
 
 .brand-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
@@ -1086,6 +1089,7 @@ h1 {
 
 @media (max-width: 560px) {
   .skill-grid { grid-template-columns: minmax(0, 1fr); }
+  .brand-mark { width: 48px; height: 48px; }
   .brand-role { display: none; }
   .stat-grid { grid-template-columns: minmax(0, 1fr); }
   .eyebrow { font-size: 0.66rem; }
@@ -1720,13 +1724,6 @@ h3 {
   font-style: normal;
   font-weight: 300;
   letter-spacing: -0.02em;
-}
-
-.brand-mark {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.02rem;
-  letter-spacing: 0;
 }
 
 .brand-name {
