@@ -15,8 +15,8 @@
 <meta property="og:image" content="https://anupam-usp.github.io/images/anupam-profile.jpg">
 <meta property="og:image:alt" content="Anupam Uppuluri">
 <link rel="icon" href="images/favicon.ico">
-<link href="styles.css?v=20261208c" rel="stylesheet">
-<script src="js/scripts.js?v=20261208c" defer></script>
+<link href="styles.css?v=20261208d" rel="stylesheet">
+<script src="js/scripts.js?v=20261208d" defer></script>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
@@ -57,12 +57,11 @@
     <div class="container page-hero-inner">
       <div class="page-hero-copy">
         <p class="kicker">About me</p>
-        <h1 id="about-title">I keep production <em class="serif-accent">predictable.</em></h1>
+        <h1 id="about-title">I like making infrastructure <em class="serif-accent">easier to run.</em></h1>
         <p class="lede">
-          I'm a Site Reliability Engineer based in Bangalore, working on Azure cloud
-          infrastructure, infrastructure automation and production systems. I like the
-          unglamorous parts of the job: the runbook that no longer needs to exist, the
-          alert that fires before a customer notices, the environment that builds itself.
+          I’m an SRE / DevOps engineer in Bangalore. I work with Azure, AKS and Terraform,
+          and I’m happiest when a useful bit of automation removes a manual step from
+          someone’s day.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="assets/Anupam_Uppuluri_Resume.pdf" target="_blank" rel="noopener">
@@ -95,7 +94,7 @@
       <div class="section-head reveal">
         <span class="section-index" aria-hidden="true">01</span>
         <p class="kicker">How I work</p>
-        <h2 id="approach-title">Automate the repeatable. <em class="serif-accent">Observe the rest.</em></h2>
+        <h2 id="approach-title">A few things I try to <em class="serif-accent">get right.</em></h2>
       </div>
 
       <div class="principles">
@@ -103,24 +102,24 @@
           <span class="icon-tile" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l4 2"/><path d="M16 3h5v5"/></svg>
           </span>
-          <h3>Reliability by design</h3>
-          <p>Production systems get designed for failure and for recovery — not just for the happy path.</p>
+          <h3>Make the useful path obvious</h3>
+          <p>Good monitoring should help answer what changed and where to look next.</p>
         </article>
 
         <article class="card principle reveal">
           <span class="icon-tile" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="m8 6-5 6 5 6M16 6l5 6-5 6"/></svg>
           </span>
-          <h3>Automation over toil</h3>
-          <p>Terraform, Python and CI/CD replace the manual steps that used to consume engineering hours.</p>
+          <h3>Automate the repeat work</h3>
+          <p>If a task keeps coming back, I look for a way to make it repeatable with Terraform or Python.</p>
         </article>
 
         <article class="card principle reveal">
           <span class="icon-tile" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M3 13h4l2.5-6 4 12L16 13h5"/></svg>
           </span>
-          <h3>Observability first</h3>
-          <p>Metrics, dashboards and alerts are part of the service definition, not an afterthought.</p>
+          <h3>Leave things easier to operate</h3>
+          <p>Runbooks, access and alerts are part of the work, not cleanup for later.</p>
         </article>
       </div>
     </div>
@@ -131,8 +130,8 @@
       <div class="section-head reveal">
         <span class="section-index" aria-hidden="true">02</span>
         <p class="kicker">Experience</p>
-        <h2 id="experience-title">Where I've done <em class="serif-accent">the work.</em></h2>
-        <p class="section-sub">Full history at Carl Zeiss India — from data platform engineering to site reliability.</p>
+        <h2 id="experience-title">From data platforms to <em class="serif-accent">site reliability.</em></h2>
+        <p class="section-sub">My work at Carl Zeiss India, and the engineering problems I’ve spent time on.</p>
       </div>
 
       <div class="timeline">
@@ -146,14 +145,10 @@
               <p class="job-dates"><time datetime="2023-07">Jul 2023</time> — Present</p>
             </header>
             <ul class="bullet-list">
-              <li>Architected and operated Cortex XDR infrastructure on Azure Kubernetes Service (AKS), enabling secure telemetry ingestion for production workloads.</li>
-              <li>Automated Azure Data Landing Zones using Terraform, reducing environment provisioning time from <strong>2 hours to 40 minutes</strong>.</li>
-              <li>Implemented virtual network peering across environments, improving connectivity and decreasing troubleshooting time by <strong>30%</strong>.</li>
-              <li>Built RBAC automation to streamline access control, reducing manual configuration effort by <strong>60%</strong>.</li>
-              <li>Optimized vulnerability reporting using BlackDuck APIs, reducing report generation time from <strong>30 minutes to under 5 minutes</strong>.</li>
-              <li>Deployed Datadog monitoring, alerting and dashboards to improve system observability and reduce mean time to resolution by <strong>30%</strong>.</li>
-              <li>Engineered Azure Function Apps and FastAPI services to automate backend workflows and reduce operational overhead.</li>
-              <li>Managed production incidents and ensured high availability of cloud infrastructure.</li>
+              <li>Automated Azure Data Landing Zone provisioning with Terraform, reducing a typical build from <strong>2 hours to 40 minutes</strong>.</li>
+              <li>Added Datadog monitoring and alerting; better visibility helped improve troubleshooting time by <strong>about 30%</strong>.</li>
+              <li>Deployed Cortex XDR on AKS and built automation for RBAC and BlackDuck reporting.</li>
+              <li>Wrote Python automation for infrastructure tasks and supported production systems.</li>
             </ul>
             <ul class="tag-list">
               <li>AKS</li>
@@ -176,9 +171,7 @@
               <p class="job-dates"><time datetime="2023-01">Jan 2023</time> — <time datetime="2023-06">Jun 2023</time></p>
             </header>
             <ul class="bullet-list">
-              <li>Developed Python-based data pipelines, reducing processing runtime by <strong>25%</strong>.</li>
-              <li>Optimized backend workflows, improving analytics turnaround time by <strong>20%</strong>.</li>
-              <li>Worked with PostgreSQL for reliable data storage and backend integration.</li>
+              <li>Developed Python data pipelines and worked on PostgreSQL-backed analytics workflows.</li>
             </ul>
             <ul class="tag-list">
               <li>Python</li>
@@ -196,7 +189,7 @@
       <div class="section-head reveal">
         <span class="section-index" aria-hidden="true">03</span>
         <p class="kicker">Education &amp; Certification</p>
-        <h2 id="education-title"><span class="serif-accent">Foundations.</span></h2>
+        <h2 id="education-title">Education &amp; <em class="serif-accent">certification.</em></h2>
       </div>
 
       <div class="two-col">
@@ -232,10 +225,10 @@
       <div class="contact-panel reveal">
         <div class="contact-copy">
           <p class="kicker">Contact</p>
-          <h2 id="contact-title">Let's talk about reliability, automation, or <em class="serif-accent">your next platform.</em></h2>
+          <h2 id="contact-title">Have a stubborn infrastructure problem? <em class="serif-accent">I’d like to hear about it.</em></h2>
           <p class="section-sub">
-            I'm happy to discuss SRE and DevOps roles, infrastructure design, or the automation
-            that removes toil from your on-call rotation.
+            I’m open to SRE / DevOps conversations, platform work, and the kind of automation
+            that gives a team a little time back.
           </p>
         </div>
 
@@ -280,7 +273,7 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>© <span id="year">2026</span> Anupam Uppuluri · Built for reliability.</p>
+    <p>© <span id="year">2026</span> Anupam Uppuluri · Made in Bangalore.</p>
     <ul class="footer-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="index.html#projects">Projects</a></li>

@@ -355,12 +355,14 @@
 
     var history = [];
     var historyIndex = -1;
-    var welcome = "Welcome. This is a read-only shell — try whoami, skills, experience or contact.";
+    var welcome = "Welcome. Read-only shell. Try whoami, impact, automation, projects or contact.";
 
     var responses = {
       help: [
         "available commands:",
         "  whoami        who I am",
+        "  impact        a few things I have improved",
+        "  automation    work I have automated",
         "  skills        tools I run in production",
         "  experience    where I have worked",
         "  projects      things I have built",
@@ -371,6 +373,16 @@
       whoami: [
         "Anupam Uppuluri — Site Reliability Engineer / DevOps Engineer",
         "Bangalore, India · 3 years on Azure · B.Tech ECE, IIIT Naya Raipur"
+      ],
+      impact: [
+        "Azure Data Landing Zone: provisioning reduced from 2 hours to 40 minutes with Terraform",
+        "Datadog monitoring and alerting: approximately 30% improvement in troubleshooting time",
+        "Cortex XDR deployed on AKS"
+      ],
+      automation: [
+        "Python infrastructure automation",
+        "RBAC automation",
+        "BlackDuck reporting automation"
       ],
       skills: [
         "cloud      Azure, Kubernetes (AKS), Docker",
@@ -388,7 +400,7 @@
       ],
       projects: [
         "Cloud Native Monitoring Application",
-        "  real-time CPU/memory monitoring · Docker · Terraform · Jenkins · Kubernetes"
+        "  Python metrics app · Docker · AWS EC2 · Terraform · Jenkins · Boto3 · Minikube"
       ],
       contact: [
         "email     ianupam1509@gmail.com",
@@ -398,7 +410,7 @@
       ],
       ls: ["about.md   experience/   skills.txt   projects/   resume.pdf"],
       pwd: ["/home/anupam/portfolio"],
-      uptime: ["up 3 years,  load average: reliable, observable, automated"],
+      uptime: ["3 years on Azure · site reliability and DevOps"],
       hire: ["Access granted. Let's talk: ianupam1509@gmail.com · linkedin.com/in/anupam-usp"]
     };
 
