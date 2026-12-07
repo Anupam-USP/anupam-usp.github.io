@@ -1,66 +1,470 @@
 <!doctype html>
-<html><!-- InstanceBegin template="/Templates/Portfolio-template.dwt" codeOutsideHTMLIsLocked="false" -->
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="This is personal Portfolio website of USP ANUPAM studying in IIIT NAYA RAIPUR">
-<!-- InstanceBeginEditable name="doctitle" -->
-<title>Anupam USP - Portfolio</title>
-<!-- InstanceEndEditable -->
-<link href="styles.css" rel="stylesheet" type="text/css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anupam Uppuluri — Site Reliability Engineer / DevOps Engineer</title>
+<meta name="description" content="Anupam Uppuluri is a Site Reliability Engineer with 3 years of experience in Azure cloud infrastructure, Kubernetes (AKS), Terraform, CI/CD pipelines and observability.">
+<meta name="author" content="Anupam Uppuluri">
+<meta name="theme-color" content="#070b18">
+<link rel="canonical" href="https://anupam-usp.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anupam Uppuluri — Site Reliability Engineer / DevOps Engineer">
+<meta property="og:description" content="Cloud infrastructure, infrastructure automation and production systems on Azure. Kubernetes (AKS), Terraform, CI/CD and observability.">
+<meta property="og:url" content="https://anupam-usp.github.io/">
+<meta property="og:image" content="https://anupam-usp.github.io/images/hero-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/favicon.ico">
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<script type="text/javascript" src="js/scripts.js"></script>
-<!--The following script tag downloads a font from the Adobe Edge Web Fonts server for use within the web page. We recommend that you do not modify it.--><script>var __adobewebfontsappname__="dreamweaver"</script><script src="http://use.edgefonts.net/abel:n4:default;pontano-sans:n4:default;averia-serif-libre:n3:default.js" type="text/javascript"></script>
-<!-- InstanceBeginEditable name="head" -->
-<!-- InstanceEndEditable -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="styles.css" rel="stylesheet">
+<script src="js/scripts.js" defer></script>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
-
 <body>
-<div class="hero-img">
-  <div class="div-container">
-    <header> 
-      <a href="index.html"><img src="images/logo-anupam(1).png" width="200" height="37" alt="Anupam Portfolio Logo" target="_self"></a>
-      <div class="mobile-view"><img src="images/list.svg" alt="" width="25"/></div>
-  <!--		  Icons made by <a href="undefined" title="undefined">undefined</a> from <a href="https://www.flaticon.com/" title="Flaticon"> www.flaticon.com</a>-->
-      <nav>
-        <div class="desktop-view">
-          <ul>
-            <li><a href="Anupam-about.html" class="btn-red">About me</a></li>
-            <li><a href="#" class="btn-green">Contact me</a></li>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Anupam Uppuluri — home">
+      <span class="brand-mark" aria-hidden="true">AU</span>
+      <span class="brand-text">
+        <span class="brand-name">Anupam Uppuluri</span>
+        <span class="brand-role">Site Reliability Engineer</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="site-nav" id="primary-nav" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+      <a href="assets/Anupam_Uppuluri_Resume.pdf" class="nav-resume" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+        Résumé
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> SRE / DevOps Engineer · Bangalore, India</p>
+        <h1 id="hero-title">Reliable <span class="gradient-text">cloud infrastructure</span>, automated end to end.</h1>
+        <p class="lede">
+          I'm Anupam Uppuluri, a Site Reliability Engineer with 3 years of experience in cloud
+          infrastructure, infrastructure automation and production systems on Azure. I build
+          platforms that are boring to operate — Kubernetes on AKS, Terraform-defined landing
+          zones, and observability that catches problems before users do.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="assets/Anupam_Uppuluri_Resume.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+            Download résumé
+          </a>
+          <a class="btn btn-ghost" href="#contact">
+            Get in touch
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+        </div>
+        <ul class="hero-meta" aria-label="Quick facts">
+          <li>Azure · AKS · Terraform</li>
+          <li>3 years in production</li>
+          <li>IIIT Naya Raipur, B.Tech ECE</li>
+        </ul>
+      </div>
+
+      <div class="hero-panel">
+        <div class="terminal" role="img" aria-label="Illustrative terminal showing the platform stack Anupam works with">
+          <div class="terminal-bar">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-amber"></span>
+            <span class="dot dot-green"></span>
+            <span class="terminal-title">anupam@azure-prod: ~</span>
+          </div>
+          <pre><code><span class="tk-prompt">$</span> whoami
+<span class="tk-out">anupam — site reliability engineer</span>
+
+<span class="tk-prompt">$</span> kubectl get stack -n azure
+<span class="tk-head">NAME        ROLE                 STATUS</span>
+<span class="tk-out">aks         container platform   Running</span>
+<span class="tk-out">terraform   infrastructure       Applied</span>
+<span class="tk-out">datadog     observability        Monitoring</span>
+<span class="tk-out">fastapi     automation           Serving</span>
+
+<span class="tk-prompt">$</span> echo "automate the repeatable, monitor the rest"
+<span class="tk-out">automate the repeatable, monitor the rest</span><span class="caret" aria-hidden="true"></span></code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <dl class="stat-grid reveal">
+        <div class="stat">
+          <dt>Provisioning time</dt>
+          <dd><span class="stat-value">−60%</span><span class="stat-note">2 hours → 40 minutes</span></dd>
+        </div>
+        <div class="stat">
+          <dt>Mean time to resolution</dt>
+          <dd><span class="stat-value">−30%</span><span class="stat-note">Datadog monitoring &amp; alerting</span></dd>
+        </div>
+        <div class="stat">
+          <dt>Manual RBAC effort</dt>
+          <dd><span class="stat-value">−60%</span><span class="stat-note">Access control automation</span></dd>
+        </div>
+        <div class="stat">
+          <dt>Vulnerability reports</dt>
+          <dd><span class="stat-value">30 → 5 min</span><span class="stat-note">BlackDuck API automation</span></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">About</p>
+        <h2 id="about-title">Reliability is an engineering discipline, not a firefighting habit.</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="portrait-frame reveal">
+          <img src="images/IMG_20200121_223216_369.jpg" alt="Portrait of Anupam Uppuluri" width="1024" height="1024" loading="lazy">
+        </div>
+
+        <div class="about-copy reveal">
+          <p>
+            I work at the intersection of infrastructure and software: designing Azure
+            environments in Terraform, running production workloads on Azure Kubernetes Service,
+            and building the automation and telemetry that keep them healthy.
+          </p>
+          <p>
+            At Carl Zeiss India I operate Cortex XDR infrastructure on AKS, automate Azure Data
+            Landing Zones, and own production incidents end to end. My favourite kind of change
+            is the one that deletes a manual step — whether that's RBAC provisioning, vulnerability
+            reporting, or a 2-hour environment build that now takes 40 minutes.
+          </p>
+
+          <ul class="chip-list" aria-label="Core competencies">
+            <li class="chip">Site Reliability Engineering</li>
+            <li class="chip">DevOps</li>
+            <li class="chip">Azure Cloud</li>
+            <li class="chip">Kubernetes (AKS)</li>
+            <li class="chip">Terraform</li>
+            <li class="chip">Observability</li>
+            <li class="chip">CI/CD Pipelines</li>
+            <li class="chip">Incident Management</li>
+            <li class="chip">Networking</li>
+            <li class="chip">RBAC</li>
+          </ul>
+
+          <div class="about-links">
+            <a class="text-link" href="Anupam-about.html">Full profile &amp; background
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience" aria-labelledby="experience-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Experience</p>
+        <h2 id="experience-title">Production systems, owned end to end.</h2>
+        <p class="section-sub">Three years across data platforms and site reliability at Carl Zeiss India.</p>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item reveal">
+          <div class="timeline-card card">
+            <header class="job-head">
+              <div>
+                <h3>DevOps Engineer (SRE)</h3>
+                <p class="job-meta">Carl Zeiss India · Bangalore</p>
+              </div>
+              <p class="job-dates"><time datetime="2023-07">Jul 2023</time> — Present</p>
+            </header>
+            <ul class="bullet-list">
+              <li>Architected and operated Cortex XDR infrastructure on Azure Kubernetes Service (AKS), enabling secure telemetry ingestion for production workloads.</li>
+              <li>Automated Azure Data Landing Zones with Terraform, reducing environment provisioning time from <strong>2 hours to 40 minutes</strong>.</li>
+              <li>Deployed Datadog monitoring, alerting and dashboards, improving observability and cutting <strong>mean time to resolution by 30%</strong>.</li>
+            </ul>
+            <a class="text-link" href="Anupam-about.html#experience">See the full role
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-card card">
+            <header class="job-head">
+              <div>
+                <h3>Software Engineering Intern (Data Platform)</h3>
+                <p class="job-meta">Carl Zeiss India · Bangalore</p>
+              </div>
+              <p class="job-dates"><time datetime="2023-01">Jan 2023</time> — <time datetime="2023-06">Jun 2023</time></p>
+            </header>
+            <ul class="bullet-list">
+              <li>Developed Python-based data pipelines, reducing processing runtime by <strong>25%</strong>.</li>
+              <li>Optimized backend workflows with PostgreSQL, improving analytics turnaround time by <strong>20%</strong>.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Skills</p>
+        <h2 id="skills-title">The stack I run in production.</h2>
+        <p class="section-sub">Cloud-native tooling chosen for repeatability, visibility and low operational drag.</p>
+      </div>
+
+      <div class="skill-grid">
+        <article class="skill-card card reveal">
+          <span class="icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 1 1 .9-8.9A5.5 5.5 0 0 1 18.3 10 4 4 0 0 1 18 18H7Z"/></svg>
+          </span>
+          <h3>Cloud &amp; Containers</h3>
+          <ul class="tag-list">
+            <li>Azure</li>
+            <li>Kubernetes (AKS)</li>
+            <li>Docker</li>
+          </ul>
+        </article>
+
+        <article class="skill-card card reveal">
+          <span class="icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m8 6-5 6 5 6M16 6l5 6-5 6M13 4l-2 16"/></svg>
+          </span>
+          <h3>Infrastructure as Code</h3>
+          <ul class="tag-list">
+            <li>Terraform</li>
+            <li>Azure Data Landing Zones</li>
+            <li>Networking &amp; VNet peering</li>
+          </ul>
+        </article>
+
+        <article class="skill-card card reveal">
+          <span class="icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 13h4l2.5-6 4 12L16 13h5"/></svg>
+          </span>
+          <h3>Monitoring &amp; Observability</h3>
+          <ul class="tag-list">
+            <li>Datadog</li>
+            <li>Prometheus</li>
+            <li>Alerting &amp; dashboards</li>
+          </ul>
+        </article>
+
+        <article class="skill-card card reveal">
+          <span class="icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m8 6-5 6 5 6M16 6l5 6-5 6"/></svg>
+          </span>
+          <h3>Programming</h3>
+          <ul class="tag-list">
+            <li>Python</li>
+            <li>Bash</li>
+            <li>FastAPI</li>
+            <li>REST APIs</li>
+          </ul>
+        </article>
+
+        <article class="skill-card card reveal">
+          <span class="icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M8.5 6H13a3 3 0 0 1 3 3"/></svg>
+          </span>
+          <h3>Delivery &amp; Tooling</h3>
+          <ul class="tag-list">
+            <li>Git</li>
+            <li>Azure DevOps</li>
+            <li>CI/CD pipelines</li>
+          </ul>
+        </article>
+
+        <article class="skill-card card reveal">
+          <span class="icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+          </span>
+          <h3>Systems &amp; Operations</h3>
+          <ul class="tag-list">
+            <li>Linux</li>
+            <li>RBAC automation</li>
+            <li>Incident management</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Projects</p>
+        <h2 id="projects-title">Built to be reproduced.</h2>
+        <p class="section-sub">Hands-on work that turned manual deployment into a pipeline.</p>
+      </div>
+
+      <article class="project-card card reveal">
+        <div class="project-main">
+          <div class="project-head">
+            <h3>Cloud Native Monitoring Application</h3>
+            <span class="badge">Personal project</span>
+          </div>
+          <p class="project-summary">
+            A cloud-native platform that tracks CPU and memory utilisation in real time, deployed
+            with the same infrastructure-as-code and CI/CD discipline used in production.
+          </p>
+          <ul class="bullet-list">
+            <li>Built a monitoring platform for real-time CPU and memory utilisation metrics.</li>
+            <li>Containerised and deployed the application on AWS EC2 with Docker for portable, repeatable deployments.</li>
+            <li>Automated infrastructure provisioning with Terraform and deployment pipelines with Jenkins, eliminating manual steps.</li>
+            <li>Integrated AWS services through Boto3 and ran workloads on Kubernetes (Minikube) for hands-on orchestration experience.</li>
+            <li>Improved deployment consistency and operational efficiency through Infrastructure-as-Code and CI/CD practices.</li>
+          </ul>
+          <ul class="tag-list">
+            <li>AWS EC2</li>
+            <li>Docker</li>
+            <li>Terraform</li>
+            <li>Jenkins</li>
+            <li>Kubernetes</li>
+            <li>Boto3</li>
+            <li>Python</li>
           </ul>
         </div>
-        </nav>
-    </header>
-    <!-- InstanceBeginEditable name="main-content" -->
-	  
-    <main class="hero-content">
-      <div><img src="images/checked.png" alt="" width="36" height="36" class="float-left"/>
-        <p class="float-left available">Currently available to handle any position!</p>
-        <h1 class="clearfloat">I am a Student,<br>
-		Web developer &amp; Kaggler <br>
-		based in Raipur(India).</h1>
-        <hr>
-      <a href="#" title="ANUPAM USP contact" class="btn-red">LET'S TALK</a> 
-	  </div>
-		
-	  <div class="image-grid">
-	    <div class="col col-lg float-left col-md col-xs"><a href="https://github.com/Anupam-USP" target="_blank"><img src="images/github.png" width="410" height="273" alt="Github link" class="responisve-image"></a></div>
-		<div class="col col-lg float-left col-md col-xs"><a href="https://www.kaggle.com/dapy15" target="_blank"><img src="images/kaggle.png" alt="Anupam" width="410" height="273" class="responisve-image"></a></div>
-		<div class="col col-lg float-left col-md col-xs"><a href="https://docs.google.com/document/d/1C0gt9xQn6YNa0n8s6yhQVAL2QJ7FvDsbT_MvJQwCaPo/edit" target="_blank"><img src="images/resume.png" alt="Anupam resume" width="440" height="273" class="responisve-image"></a></div>
-		<div class="col col-lg float-left col-md col-xs"><a href="https://www.hackerrank.com/ANUPAM_USP" target="_blank"><img src="images/hackerrank.png" alt="Anupam hackerrank" width="440" height="273" class="responisve-image"></a></div>
-		<div class="col col-lg float-left col-md col-xs"><a href="#"><img src="images/award-icon-medal-achievement-concepts-vector-22779348.jpg" alt="Anupam achieves" width="440" height="272" class="responisve-image"></a></div>
-		<div class="col col-lg float-left col-md col-xs"><a href="#"><img src="images/WhatsApp Image 2020-08-12 at 12.20.29 PM.jpeg" alt="Anupam Cricupbeat" width="410" height="273" class="responisve-image"></a></div>
+
+        <aside class="project-side" aria-label="Project focus">
+          <p class="project-side-label">Focus areas</p>
+          <ul>
+            <li><span>01</span> Observability</li>
+            <li><span>02</span> Infrastructure as Code</li>
+            <li><span>03</span> CI/CD automation</li>
+          </ul>
+        </aside>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="education" aria-labelledby="education-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Education &amp; Certification</p>
+        <h2 id="education-title">Foundations.</h2>
       </div>
+
+      <div class="two-col">
+        <article class="card info-card reveal">
+          <span class="info-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m12 4 9 4.5-9 4.5-9-4.5L12 4Z"/><path d="M6 10.5V15c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4.5"/><path d="M21 8.5V14"/></svg>
+          </span>
+          <div>
+            <h3>B.Tech, Electronics &amp; Communication Engineering</h3>
+            <p class="info-meta">IIIT Naya Raipur · <time datetime="2019">2019</time>–<time datetime="2023">2023</time></p>
+            <p class="info-note">CGPA 8.68 / 10</p>
+          </div>
+        </article>
+
+        <article class="card info-card reveal">
+          <span class="info-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m8.5 13-1 8 4.5-2.5L16.5 21l-1-8"/></svg>
+          </span>
+          <div>
+            <h3>Microsoft Certified: DP-900</h3>
+            <p class="info-meta">Azure Data Fundamentals</p>
+            <a class="text-link" href="https://learn.microsoft.com/en-us/credentials/certifications/azure-data-fundamentals/" target="_blank" rel="noopener">Certification details
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="contact-panel reveal">
+        <div class="contact-copy">
+          <p class="kicker">Contact</p>
+          <h2 id="contact-title">Let's talk about reliability, automation, or your next platform.</h2>
+          <p class="section-sub">
+            I'm happy to discuss SRE and DevOps roles, infrastructure design, or the automation
+            that removes toil from your on-call rotation.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:ianupam1509@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+            ianupam1509@gmail.com
+          </a>
+          <a class="btn btn-ghost" href="assets/Anupam_Uppuluri_Resume.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>
+            Résumé (PDF)
+          </a>
+        </div>
+
+        <ul class="contact-links">
+          <li>
+            <a href="https://www.linkedin.com/in/anupam-usp" target="_blank" rel="noopener">
+              <span class="icon-tile small" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.8 0 0 .78 0 1.75v20.5C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.75V1.75C24 .78 23.2 0 22.22 0Z"/></svg>
+              </span>
+              <span>
+                <strong>LinkedIn</strong>
+                <small>in/anupam-usp</small>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/Anupam-USP" target="_blank" rel="noopener">
+              <span class="icon-tile small" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .5C5.73.5.99 5.24.99 11.5c0 4.86 3.15 8.98 7.52 10.44.55.1.75-.24.75-.53v-1.86c-3.06.67-3.7-1.48-3.7-1.48-.5-1.27-1.22-1.6-1.22-1.6-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.92.1-.72.38-1.2.7-1.48-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.02 1.13a10.4 10.4 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.02.75 2.06v3.05c0 .3.2.64.76.53a10.52 10.52 0 0 0 7.51-10.44C23.01 5.24 18.27.5 12 .5Z"/></svg>
+              </span>
+              <span>
+                <strong>GitHub</strong>
+                <small>Anupam-USP</small>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:ianupam1509@gmail.com">
+              <span class="icon-tile small" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+              </span>
+              <span>
+                <strong>Email</strong>
+                <small>ianupam1509@gmail.com</small>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </main>
-    
-    <!-- InstanceEndEditable -->
-<footer>
-      <div class="social-icons"><a href="https://www.facebook.com/anu.pam.7773/" target="_blank"><img src="images/036-facebook.png" width="31" height="31" alt="Anupam Facebook"></a><a href="https://twitter.com/Anupam_sayz" target="_blank"><img src="images/008-twitter.png" width="31" height="31" alt="Anupam Twitter"></a><a href="https://www.linkedin.com/in/anupam-usp-iiitnr/" target="_blank"><img src="images/027-linkedin.png" width="31" height="31" alt="Anupam Linkedin"></a><a href="https://www.instagram.com/annupam_usp/" target="_blank"><img src="images/029-instagram.png" width="31" height="31" alt="Anupam Instagram"></a><a href="mailto:ianupam1509@gmail.com" target="_blank"><img src="images/gmail.png" width="31" height="31" alt="Anupam Mail"></a></div>
-	  <div class="copyright">Anupam Portfolio LTD 2020</div>
-		
-<!--		Icons made by <a href="https://www.flaticon.com/authors/freepik" title="Freepik">Freepik</a> from <a href="https://www.flaticon.com/" title="Flaticon"> www.flaticon.com</a>-->
-    </footer>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© <span id="year">2026</span> Anupam Uppuluri · Built for reliability.</p>
+    <ul class="footer-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="assets/Anupam_Uppuluri_Resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+      <li><a href="https://www.linkedin.com/in/anupam-usp" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
   </div>
-</div>
+</footer>
 </body>
-<!-- InstanceEnd --></html>
+</html>
