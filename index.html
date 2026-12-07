@@ -16,8 +16,8 @@
 <meta property="og:image:alt" content="Anupam Uppuluri">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="images/favicon.ico">
-<link href="styles.css?v=20261208e" rel="stylesheet">
-<script src="js/scripts.js?v=20261208e" defer></script>
+<link href="styles.css?v=20261208h" rel="stylesheet">
+<script src="js/scripts.js?v=20261208h" defer></script>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
@@ -84,14 +84,14 @@
       </div>
 
       <div class="hero-panel">
-        <div class="terminal" role="img" aria-label="Illustrative terminal showing the platform stack Anupam works with">
+        <div class="terminal" role="img" aria-label="Illustrative terminal showing Terraform, AKS and Cortex XDR commands">
           <div class="terminal-bar">
             <span class="dot dot-red"></span>
             <span class="dot dot-amber"></span>
             <span class="dot dot-green"></span>
             <span class="terminal-title">anupam@azure-prod: ~</span>
           </div>
-          <pre><code><span class="tline" style="--i:0"><span class="tk-prompt">$</span> cat work.log</span><span class="tline tk-head" style="--i:1">AREA             TOOLING</span><span class="tline tk-out" style="--i:2">landing zones    Terraform</span><span class="tline tk-out" style="--i:3">runtime          AKS · Cortex XDR</span><span class="tline tk-out" style="--i:4">observability    Datadog alerts</span><span class="tline tk-out" style="--i:5">automation       Python · RBAC · BlackDuck</span><span class="tline" style="--i:6">&nbsp;</span><span class="tline" style="--i:7"><span class="tk-prompt">$</span> time terraform apply</span><span class="tline tk-out" style="--i:8">2 hours → 40 minutes<span class="caret" aria-hidden="true"></span></span></code></pre>
+          <pre><code><span class="tline" style="--i:0"><span class="tk-prompt">$</span> terraform plan -out=landing-zone.tfplan</span><span class="tline tk-out" style="--i:1">No changes. Your infrastructure matches the configuration.</span><span class="tline" style="--i:2">&nbsp;</span><span class="tline" style="--i:3"><span class="tk-prompt">$</span> az aks get-credentials -g rg-devops -n aks-devops</span><span class="tline tk-out" style="--i:4">Merged "aks-devops" as current context in ~/.kube/config</span><span class="tline" style="--i:5">&nbsp;</span><span class="tline" style="--i:6"><span class="tk-prompt">$</span> kubectl get pods -n cortex-xdr</span><span class="tline tk-head" style="--i:7">NAME                       READY   STATUS    AGE</span><span class="tline tk-out" style="--i:8">cortex-xdr-agent-6f8c4     1/1     Running   12d</span><span class="tline tk-out" style="--i:9">cortex-xdr-collector-7b9d  1/1     Running   12d</span><span class="tline tk-out" style="--i:10">cortex-xdr-proxy-5d7f2     1/1     Running   12d<span class="caret" aria-hidden="true"></span></span></code></pre>
         </div>
         <div class="pipeline-card" role="img" aria-label="Illustrative CI/CD pipeline moving from commit through build, scan, deploy and observe">
           <div class="pipeline-top">
@@ -156,21 +156,31 @@
       </div>
 
       <div class="about-grid">
-        <div class="portrait-frame reveal">
-          <img src="images/anupam-profile.jpg" alt="Portrait of Anupam Uppuluri" width="435" height="435" loading="lazy">
-        </div>
+        <figure class="about-figure reveal">
+          <div class="portrait-frame">
+            <img src="images/anupam-profile.jpg" alt="Portrait of Anupam Uppuluri" width="435" height="435" loading="lazy">
+          </div>
+          <figcaption class="about-caption">
+            <span>Anupam Uppuluri</span>
+            <span>Bangalore, India</span>
+          </figcaption>
+        </figure>
 
         <div class="about-copy reveal">
-          <p>
-            I'm an SRE / DevOps engineer in Bangalore. I work on Azure environments with
-            Terraform, run workloads on AKS, and write Python tools to automate infrastructure
-            tasks.
+          <p class="about-lede">
+            I'm an SRE / DevOps engineer in Bangalore, and I like understanding how systems
+            fail before they do.
           </p>
           <p>
-            At Carl Zeiss India, I deployed Cortex XDR on AKS and automated Azure Data Landing
-            Zone provisioning. Terraform brought that setup from two hours to 40 minutes.
-            Datadog monitoring and alerting improved troubleshooting time by about 30%. I also
-            automated RBAC tasks and BlackDuck reporting.
+            Most of my work is on Azure: Terraform for landing zones, AKS for workloads, Datadog
+            for monitoring, and Python when something needs automating. I'd rather write the
+            script once than run the same manual steps every week.
+          </p>
+          <p>
+            At Carl Zeiss India I deployed Cortex XDR on AKS, automated RBAC migration and
+            BlackDuck reporting, and used Terraform to take landing zone provisioning from two
+            hours to 40 minutes. Datadog monitoring and alerting helped bring troubleshooting
+            time down by about 30%.
           </p>
 
           <ul class="chip-list" aria-label="Core competencies">
@@ -210,37 +220,131 @@
           <div class="timeline-card card">
             <header class="job-head">
               <div>
+                <p class="job-dates"><time datetime="2023-07">Jul 2023</time> — Present</p>
                 <h3>DevOps Engineer (SRE)</h3>
                 <p class="job-meta">Carl Zeiss India · Bangalore</p>
               </div>
-              <p class="job-dates"><time datetime="2023-07">Jul 2023</time> — Present</p>
             </header>
-            <ul class="bullet-list">
-              <li>Automated Azure Data Landing Zone provisioning with Terraform, taking a typical build from <strong>2 hours to 40 minutes</strong>.</li>
-              <li>Deployed Datadog monitoring and alerts. Troubleshooting time improved by <strong>about 30%</strong>.</li>
-              <li>Deployed Cortex XDR on Azure Kubernetes Service (AKS) for production workloads.</li>
-              <li>Automated RBAC tasks and BlackDuck reporting, and wrote Python tools for infrastructure work.</li>
+
+            <ul class="work-list" id="work-list">
+              <li class="work-item" id="work-landing-zones">
+                <details class="work-details" open>
+                  <summary class="work-summary">
+                    <span class="work-area">Provisioning</span>
+                    <span class="work-body"><span class="work-title">Azure Data Landing Zones</span></span>
+                    <span class="work-metric"><strong>2h → 40min</strong><span>setup time</span></span>
+                  </summary>
+                  <div class="work-extra">
+                    <p>Moved the landing zone build into Terraform so environments are created the same way every time.</p>
+                    <ul class="tag-list" aria-label="Technologies used">
+                      <li>Terraform</li>
+                      <li>Azure</li>
+                      <li>Networking</li>
+                    </ul>
+                  </div>
+                </details>
+              </li>
+              <li class="work-item" id="work-datadog">
+                <details class="work-details">
+                  <summary class="work-summary">
+                    <span class="work-area">Monitoring</span>
+                    <span class="work-body"><span class="work-title">Datadog dashboards and alerts</span></span>
+                    <span class="work-metric"><strong>~30%</strong><span>faster troubleshooting</span></span>
+                  </summary>
+                  <div class="work-extra">
+                    <p>Set up monitoring and alerting for the workloads I support, with dashboards for the signals I check first.</p>
+                    <ul class="tag-list" aria-label="Technologies used">
+                      <li>Datadog</li>
+                      <li>Alerting</li>
+                      <li>Dashboards</li>
+                    </ul>
+                  </div>
+                </details>
+              </li>
+              <li class="work-item" id="work-cortex-xdr">
+                <details class="work-details">
+                  <summary class="work-summary">
+                    <span class="work-area">Runtime</span>
+                    <span class="work-body"><span class="work-title">Cortex XDR on AKS</span></span>
+                    <span class="work-metric"><strong>AKS</strong><span>Cortex XDR</span></span>
+                  </summary>
+                  <div class="work-extra">
+                    <p>Deployed and operated Cortex XDR on Azure Kubernetes Service (AKS).</p>
+                    <ul class="tag-list" aria-label="Technologies used">
+                      <li>AKS</li>
+                      <li>Azure</li>
+                      <li>Kubernetes</li>
+                    </ul>
+                  </div>
+                </details>
+              </li>
+              <li class="work-item" id="work-automation">
+                <details class="work-details">
+                  <summary class="work-summary">
+                    <span class="work-area">Automation</span>
+                    <span class="work-body"><span class="work-title">RBAC migration and BlackDuck reports</span></span>
+                    <span class="work-metric"><strong>Python</strong><span>infrastructure tooling</span></span>
+                  </summary>
+                  <div class="work-extra">
+                    <p>Wrote Python automation for RBAC migration and vulnerability report generation with the BlackDuck API.</p>
+                    <ul class="tag-list" aria-label="Technologies used">
+                      <li>Python</li>
+                      <li>RBAC</li>
+                      <li>BlackDuck</li>
+                    </ul>
+                  </div>
+                </details>
+              </li>
             </ul>
+
             <a class="text-link" href="Anupam-about.html#experience">See the full role
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </a>
           </div>
         </article>
 
-        <article class="timeline-item reveal">
+        <article class="timeline-item timeline-item-compact reveal">
           <div class="timeline-card card">
             <header class="job-head">
               <div>
+                <p class="job-dates"><time datetime="2023-01">Jan 2023</time> — <time datetime="2023-06">Jun 2023</time></p>
                 <h3>Software Engineering Intern (Data Platform)</h3>
                 <p class="job-meta">Carl Zeiss India · Bangalore</p>
               </div>
-              <p class="job-dates"><time datetime="2023-01">Jan 2023</time> — <time datetime="2023-06">Jun 2023</time></p>
             </header>
-            <ul class="bullet-list">
-              <li>Developed Python data pipelines and worked on PostgreSQL-backed analytics workflows.</li>
+            <p class="job-note">Built Python data pipelines and worked on PostgreSQL-backed analytics workflows.</p>
+            <ul class="tag-list">
+              <li>Python</li>
+              <li>PostgreSQL</li>
+              <li>Data pipelines</li>
             </ul>
           </div>
         </article>
+      </div>
+
+      <div class="infra-map reveal" data-diagram="azure">
+        <div class="infra-map-head">
+          <p class="project-side-label">The Azure pieces, connected</p>
+          <p class="infra-map-hint">Select a component</p>
+        </div>
+        <div class="infra-flow">
+          <button type="button" class="infra-node" data-node="terraform" aria-pressed="false" data-info="Terraform defines the landing zone as configuration, so each build follows the same steps.">
+            <span>Terraform</span><small>defines the landing zone</small>
+          </button>
+          <span class="infra-arrow" aria-hidden="true">→</span>
+          <button type="button" class="infra-node" data-node="landing-zone" aria-pressed="false" data-info="The Azure environment Terraform provisions for data workloads.">
+            <span>Landing zone</span><small>Azure environment</small>
+          </button>
+          <span class="infra-arrow" aria-hidden="true">→</span>
+          <button type="button" class="infra-node" data-node="aks" aria-pressed="false" data-info="Cortex XDR runs on Azure Kubernetes Service (AKS).">
+            <span>AKS</span><small>runs Cortex XDR</small>
+          </button>
+          <span class="infra-arrow" aria-hidden="true">→</span>
+          <button type="button" class="infra-node" data-node="datadog" aria-pressed="false" data-info="Datadog holds the dashboards and alerts I use to watch the workloads.">
+            <span>Datadog</span><small>dashboards and alerts</small>
+          </button>
+        </div>
+        <p class="arch-note" data-node-info aria-live="polite">Select a component to see what it does.</p>
       </div>
     </div>
   </section>
@@ -251,58 +355,66 @@
         <span class="section-index" aria-hidden="true">03</span>
         <p class="kicker">Skills</p>
         <h2 id="skills-title">Tools I work with.</h2>
+        <p class="section-sub">Pick a technology to see where it shows up in the work.</p>
       </div>
 
       <div class="skill-grid">
         <article class="skill-card card reveal">
           <h3>Cloud runtime</h3>
           <ul class="tag-list">
-            <li>Azure</li>
-            <li>Kubernetes (AKS)</li>
-            <li>Docker</li>
+            <li><button type="button" class="tech" data-tech="azure" aria-pressed="false">Azure</button></li>
+            <li><button type="button" class="tech" data-tech="kubernetes" aria-pressed="false">Kubernetes (AKS)</button></li>
+            <li><button type="button" class="tech" data-tech="docker" aria-pressed="false">Docker</button></li>
           </ul>
         </article>
 
         <article class="skill-card card reveal">
           <h3>Infrastructure</h3>
           <ul class="tag-list">
-            <li>Terraform</li>
-            <li>Azure Data Landing Zones</li>
-            <li>Networking &amp; VNet peering</li>
+            <li><button type="button" class="tech" data-tech="terraform" aria-pressed="false">Terraform</button></li>
+            <li><button type="button" class="tech" data-tech="landing-zone" aria-pressed="false">Azure Data Landing Zones</button></li>
+            <li><button type="button" class="tech" data-tech="networking" aria-pressed="false">Networking &amp; VNet peering</button></li>
           </ul>
         </article>
 
         <article class="skill-card card reveal">
           <h3>Monitoring</h3>
           <ul class="tag-list">
-            <li>Datadog</li>
-            <li>Prometheus</li>
-            <li>Alerting &amp; dashboards</li>
+            <li><button type="button" class="tech" data-tech="datadog" aria-pressed="false">Datadog</button></li>
+            <li><button type="button" class="tech" data-tech="prometheus" aria-pressed="false">Prometheus</button></li>
+            <li><button type="button" class="tech" data-tech="alerting" aria-pressed="false">Alerting &amp; dashboards</button></li>
           </ul>
         </article>
 
         <article class="skill-card card reveal">
           <h3>Automation &amp; code</h3>
           <ul class="tag-list">
-            <li>Python</li>
-            <li>Bash</li>
-            <li>FastAPI</li>
-            <li>REST APIs</li>
+            <li><button type="button" class="tech" data-tech="python" aria-pressed="false">Python</button></li>
+            <li><button type="button" class="tech" data-tech="bash" aria-pressed="false">Bash</button></li>
+            <li><button type="button" class="tech" data-tech="fastapi" aria-pressed="false">FastAPI</button></li>
+            <li><button type="button" class="tech" data-tech="rest" aria-pressed="false">REST APIs</button></li>
           </ul>
         </article>
 
         <article class="skill-card card reveal">
           <h3>Delivery &amp; operations</h3>
           <ul class="tag-list">
-            <li>Git</li>
-            <li>Azure DevOps</li>
-            <li>CI/CD pipelines</li>
-            <li>Linux</li>
-            <li>RBAC</li>
-            <li>Incident response</li>
+            <li><button type="button" class="tech" data-tech="git" aria-pressed="false">Git</button></li>
+            <li><button type="button" class="tech" data-tech="azure-devops" aria-pressed="false">Azure DevOps</button></li>
+            <li><button type="button" class="tech" data-tech="cicd" aria-pressed="false">CI/CD pipelines</button></li>
+            <li><button type="button" class="tech" data-tech="linux" aria-pressed="false">Linux</button></li>
+            <li><button type="button" class="tech" data-tech="rbac" aria-pressed="false">RBAC</button></li>
+            <li><button type="button" class="tech" data-tech="incident" aria-pressed="false">Incident response</button></li>
           </ul>
         </article>
 
+      </div>
+
+      <div class="tech-result reveal" id="tech-result" aria-live="polite">
+        <p class="tech-result-title" id="tech-result-title">Where this shows up</p>
+        <div id="tech-result-body" class="tech-result-body">
+          <p class="tech-result-empty">Select a technology above to trace it through the experience and project sections.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -313,47 +425,102 @@
         <span class="section-index" aria-hidden="true">04</span>
         <p class="kicker">Projects</p>
         <h2 id="projects-title">Things I've built.</h2>
-        <p class="section-sub">I built this monitoring app to work through the path from collecting metrics to deploying on AWS.</p>
+        <p class="section-sub">A personal project: a Python app that reports CPU and memory use, running on AWS.</p>
       </div>
 
-      <article class="project-card card reveal">
+      <article class="project-card card reveal" id="project-monitoring">
         <div class="project-main">
-          <div class="project-head">
-            <h3>Cloud Native Monitoring Application</h3>
-            <span class="badge">Personal project</span>
-          </div>
+          <p class="project-kicker">Personal project</p>
+          <h3>Cloud Native Monitoring Application</h3>
           <p class="project-summary">
-            It collects CPU and memory utilisation. Docker packages the app, Terraform
-            provisions the AWS infrastructure, and Jenkins handles deployments.
+            I wanted a small app that reports CPU and memory use, and a repeatable way to get
+            it running on AWS. So I built the app, the infrastructure and the deployment
+            pipeline around it.
           </p>
-          <div class="architecture" role="group" aria-label="Project architecture: Python monitoring app packaged in Docker and deployed to AWS EC2">
-            <p class="project-side-label">The path from code to a running app</p>
-            <ol class="architecture-flow">
-              <li><span>01</span><strong>Python</strong><small>CPU + memory metrics</small></li>
-              <li><span>02</span><strong>Docker</strong><small>container image</small></li>
-              <li><span>03</span><strong>AWS EC2</strong><small>application host</small></li>
-            </ol>
-          </div>
-          <p class="project-detail">I used Boto3 to work with AWS services and Minikube to run Kubernetes workloads locally.</p>
+          <p class="project-detail">
+            <span class="project-detail-label">Outcome</span>
+            Provisioning and deployments run through Terraform and Jenkins instead of manual steps.
+          </p>
           <ul class="tag-list">
-            <li>AWS EC2</li>
+            <li>Python</li>
             <li>Docker</li>
+            <li>AWS EC2</li>
             <li>Terraform</li>
             <li>Jenkins</li>
-            <li>Kubernetes</li>
             <li>Boto3</li>
-            <li>Python</li>
+            <li>Kubernetes</li>
           </ul>
+          <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-details-monitoring">
+            <span>Build notes: problem, decisions, architecture</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
         </div>
 
-        <aside class="project-side" aria-label="Project focus">
-          <p class="project-side-label">How it fits together</p>
-          <ul>
-          <li><span>01</span> Python collects CPU and memory metrics</li>
-          <li><span>02</span> Terraform provisions AWS</li>
-          <li><span>03</span> Jenkins runs deployments</li>
-          </ul>
-        </aside>
+        <div class="project-side">
+          <p class="project-side-label">How it runs</p>
+          <ol class="project-architecture" data-diagram="project">
+            <li>
+              <button type="button" class="arch-node" data-node="python" aria-pressed="false" data-info="A Python app reads CPU and memory metrics.">
+                <span>01</span><strong>Python app</strong><small>collects CPU and memory metrics</small>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="arch-node" data-node="docker" aria-pressed="false" data-info="Docker packages the app into an image for deployment.">
+                <span>02</span><strong>Docker</strong><small>packages the app as an image</small>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="arch-node" data-node="ec2" aria-pressed="false" data-info="AWS EC2 hosts the container; Terraform provisions it.">
+                <span>03</span><strong>AWS EC2</strong><small>runs the container</small>
+              </button>
+            </li>
+          </ol>
+          <p class="arch-note" data-node-info aria-live="polite">Select a step to see what it does.</p>
+          <dl class="project-notes">
+            <div><dt>Provisioned</dt><dd>Terraform</dd></div>
+            <div><dt>Deployed</dt><dd>Jenkins</dd></div>
+            <div><dt>Also used</dt><dd>Boto3 for AWS · Minikube for Kubernetes</dd></div>
+          </dl>
+        </div>
+
+        <div class="project-details" id="project-details-monitoring" hidden>
+          <div class="project-details-grid">
+            <section class="project-note">
+              <h4>Problem</h4>
+              <p>I wanted to see CPU and memory use from an app I control, and a repeatable way to get that app onto AWS.</p>
+            </section>
+            <section class="project-note">
+              <h4>Solution</h4>
+              <p>A Python app collects the metrics. Docker packages it, Terraform provisions EC2, and Jenkins runs the deployment.</p>
+            </section>
+            <section class="project-note">
+              <h4>Engineering decisions</h4>
+              <ul class="bullet-list">
+                <li>Terraform defines the AWS infrastructure, so the environment isn't put together by hand.</li>
+                <li>Docker keeps the app in an image, so the same artefact runs on EC2.</li>
+                <li>Jenkins runs the deployment instead of a manual step.</li>
+                <li>Boto3 handles AWS calls from Python; Minikube was used to try Kubernetes orchestration.</li>
+              </ul>
+            </section>
+            <section class="project-note">
+              <h4>Architecture</h4>
+              <p>Python app → Docker image → AWS EC2, with Terraform provisioning the infrastructure and Jenkins running the deploy step.</p>
+              <a class="text-link" href="https://github.com/Anupam-USP" target="_blank" rel="noopener">GitHub profile
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5"/></svg>
+              </a>
+            </section>
+            <section class="project-note project-note-wide">
+              <h4>Stack</h4>
+              <ul class="project-stack">
+                <li><span>Terraform</span> infrastructure</li>
+                <li><span>Jenkins</span> deployment</li>
+                <li><span>Docker</span> packaging</li>
+                <li><span>Boto3</span> AWS calls from Python</li>
+                <li><span>Minikube</span> Kubernetes practice</li>
+              </ul>
+            </section>
+          </div>
+        </div>
       </article>
     </div>
   </section>
@@ -364,7 +531,7 @@
         <span class="section-index" aria-hidden="true">05</span>
         <p class="kicker">Console</p>
         <h2 id="console-title">A little shell for <em class="serif-accent">the curious.</em></h2>
-        <p class="section-sub">It’s read-only. Try <code>help</code>, or ask it what I’ve automated.</p>
+        <p class="section-sub">It’s read-only. Type <code>help</code>, press <kbd>Tab</kbd> to complete a command, or just poke around.</p>
       </div>
 
       <div class="shell reveal">
@@ -376,25 +543,28 @@
           <span class="shell-status"><span class="live-dot" aria-hidden="true"></span> shell ready</span>
         </div>
         <div class="shell-body" id="shell-output" aria-live="polite" aria-label="Console output">
-          <div class="shell-line shell-muted">Welcome. Read-only shell. Try whoami, impact, automation, projects or contact.</div>
+          <div class="shell-line shell-muted">Read-only shell. Type help, or press Tab to complete.</div>
         </div>
         <form class="shell-form" id="shell-form" autocomplete="off">
           <label class="shell-prompt" for="shell-command">$</label>
-          <input id="shell-command" class="shell-input-field" type="text" name="command" placeholder="help" aria-label="Shell command" spellcheck="false" autocapitalize="off" autocorrect="off">
+          <input id="shell-command" class="shell-input-field" type="text" name="command" placeholder="try help" aria-label="Shell command" spellcheck="false" autocapitalize="off" autocorrect="off">
           <button class="shell-send" type="submit" aria-label="Run command">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
           </button>
         </form>
         <div class="shell-chips" aria-label="Suggested commands">
-          <button type="button" data-cmd="whoami">whoami</button>
+          <button type="button" data-cmd="about">about</button>
+          <button type="button" data-cmd="stack">stack</button>
           <button type="button" data-cmd="impact">impact</button>
           <button type="button" data-cmd="automation">automation</button>
-          <button type="button" data-cmd="skills">skills</button>
           <button type="button" data-cmd="experience">experience</button>
           <button type="button" data-cmd="projects">projects</button>
           <button type="button" data-cmd="contact">contact</button>
+          <button type="button" data-cmd="help">help</button>
           <button type="button" data-cmd="clear">clear</button>
         </div>
+        <p class="shell-hint">↑ history · Tab to complete · Ctrl/⌘ K to focus</p>
+        <p class="sr-only" id="shell-live" aria-live="polite" aria-atomic="true"></p>
       </div>
     </div>
   </section>
@@ -442,9 +612,10 @@
           <p class="kicker">Contact</p>
           <h2 id="contact-title">Want to talk infrastructure? <em class="serif-accent">Drop me a note.</em></h2>
           <p class="section-sub">
-            I’m open to SRE / DevOps roles. If you want to talk about Azure infrastructure or
-            automation, email me.
+            I’m open to SRE / DevOps roles. If you want to talk about Azure, Kubernetes or the
+            automation around them, my inbox is open.
           </p>
+          <p class="contact-signoff">— Anupam</p>
         </div>
 
         <div class="contact-actions">
@@ -500,7 +671,7 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>© <span id="year">2026</span> Anupam Uppuluri · Made in Bangalore. Thanks for stopping by.</p>
+    <p>© <span id="year">2026</span> Anupam Uppuluri · Made in Bangalore. Hand-written HTML and CSS, no build step.</p>
     <ul class="footer-links">
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>

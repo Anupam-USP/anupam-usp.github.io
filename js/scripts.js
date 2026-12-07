@@ -232,7 +232,7 @@
           var dy = a.y - b.y;
           var dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < linkDist) {
-            var alpha = 0.17 * (1 - dist / linkDist);
+            var alpha = 0.12 * (1 - dist / linkDist);
             ctx.strokeStyle = "rgba(125, 211, 252, " + alpha.toFixed(3) + ")";
             ctx.lineWidth = 1;
             ctx.beginPath();
@@ -261,7 +261,7 @@
 
       for (var m = 0; m < nodes.length; m++) {
         var node = nodes[m];
-        ctx.fillStyle = "rgba(186, 230, 253, 0.7)";
+        ctx.fillStyle = "rgba(186, 230, 253, 0.52)";
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2);
         ctx.fill();
@@ -355,24 +355,47 @@
 
     var history = [];
     var historyIndex = -1;
-    var welcome = "Welcome. Read-only shell. Try whoami, impact, automation, projects or contact.";
+    var suggestionIndex = -1;
+    var printToken = 0;
+    var welcome = "Read-only shell. Type help, or press Tab to complete.";
+
+    var commandNames = [
+      "help", "about", "whoami", "stack", "skills", "impact", "automation",
+      "experience", "projects", "contact", "ls", "pwd", "uptime",
+      "kubectl get pods", "terraform plan", "clear"
+    ];
 
     var responses = {
       help: [
         "available commands:",
-        "  whoami        who I am",
+        "  help          this list",
+        "  about         who I am and how I work",
+        "  stack         tools I use, grouped by job",
+        "  experience    where I have worked",
+        "  projects      what I have built",
         "  impact        a few things I have improved",
         "  automation    work I have automated",
-        "  skills        tools I use at work",
-        "  experience    where I have worked",
-        "  projects      things I have built",
         "  contact       how to reach me",
-        "  ls / pwd      a couple of classics",
-        "  clear         clear the screen"
+        "  clear         clear the screen",
+        "also try: kubectl get pods · terraform plan · uptime"
+      ],
+      about: [
+        "Anupam Uppuluri — SRE / DevOps engineer in Bangalore.",
+        "I work with Azure, AKS, Terraform and Datadog, and write Python",
+        "tools for infrastructure tasks.",
+        "Type stack, experience or projects to go further."
       ],
       whoami: [
         "Anupam Uppuluri — Site Reliability Engineer / DevOps Engineer",
         "Bangalore, India · 3 years on Azure · B.Tech ECE, IIIT Naya Raipur"
+      ],
+      stack: [
+        "cloud      Azure, Kubernetes (AKS), Docker",
+        "iac        Terraform, Azure Data Landing Zones",
+        "observe    Datadog, Prometheus, alerting, dashboards",
+        "code       Python, Bash, FastAPI, REST APIs",
+        "delivery   Git, Azure DevOps, CI/CD pipelines",
+        "systems    Linux, RBAC automation, incident response"
       ],
       impact: [
         "Azure Data Landing Zone: provisioning reduced from 2 hours to 40 minutes with Terraform",
@@ -381,16 +404,8 @@
       ],
       automation: [
         "Python infrastructure automation",
-        "RBAC automation",
+        "RBAC migration automation",
         "BlackDuck reporting automation"
-      ],
-      skills: [
-        "cloud      Azure, Kubernetes (AKS), Docker",
-        "iac        Terraform, Azure Data Landing Zones",
-        "observe    Datadog, Prometheus, alerting, dashboards",
-        "code       Python, Bash, FastAPI, REST APIs",
-        "delivery   Git, Azure DevOps, CI/CD pipelines",
-        "systems    Linux, RBAC automation, incident response"
       ],
       experience: [
         "DevOps Engineer (SRE) · Carl Zeiss India · Jul 2023 – Present",
@@ -400,7 +415,8 @@
       ],
       projects: [
         "Cloud Native Monitoring Application",
-        "  Python metrics app · Docker · AWS EC2 · Terraform · Jenkins · Boto3 · Minikube"
+        "  Python app · Docker · AWS EC2 · Terraform · Jenkins · Boto3 · Minikube",
+        "Expand the project in the Projects section for the build notes."
       ],
       contact: [
         "email     ianupam1509@gmail.com",
@@ -410,9 +426,17 @@
       ],
       ls: ["about.md   experience/   skills.txt   projects/   resume.pdf"],
       pwd: ["/home/anupam/portfolio"],
-      uptime: ["3 years on Azure · site reliability and DevOps"],
+      uptime: ["up 3 years · load average: terraform, datadog, python"],
       hire: ["Sure, let's talk: ianupam1509@gmail.com · linkedin.com/in/anupam-usp"]
     };
+    responses.skills = responses.stack;
+
+    var podLines = [
+      "NAME                       READY   STATUS    AGE",
+      "cortex-xdr-agent-6f8c4     1/1     Running   12d",
+      "cortex-xdr-collector-7b9d  1/1     Running   12d",
+      "cortex-xdr-proxy-5d7f2     1/1     Running   12d"
+    ];
 
     function trimOutput() {
       while (output.children.length > 160) {
@@ -431,13 +455,42 @@
     }
 
     function printLines(lines, className) {
-      lines.forEach(function (text, index) {
-        if (reduceMotion) {
-          printLine(text, className);
-        } else {
-          window.setTimeout(function () { printLine(text, className); }, index * 45);
+      if (reduceMotion) {
+        lines.forEach(function (text) { printLine(text, className); });
+        return;
+      }
+
+      output.setAttribute("aria-live", "off");
+      var token = printToken;
+      var index = 0;
+
+      function nextLine() {
+        if (token !== printToken) return;
+        if (index >= lines.length) {
+          output.setAttribute("aria-live", "polite");
+          var live = document.getElementById("shell-live");
+          if (live) live.textContent = lines.join(". ");
+          return;
         }
-      });
+        var text = lines[index++];
+        var line = printLine("", className);
+        var position = 0;
+        var timer = window.setInterval(function () {
+          if (token !== printToken) {
+            window.clearInterval(timer);
+            return;
+          }
+          position = Math.min(text.length, position + 4);
+          line.textContent = text.slice(0, position) || "\u00a0";
+          output.scrollTop = output.scrollHeight;
+          if (position >= text.length) {
+            window.clearInterval(timer);
+            window.setTimeout(nextLine, 24);
+          }
+        }, 12);
+      }
+
+      nextLine();
     }
 
     function echo(command) {
@@ -453,17 +506,22 @@
     }
 
     function run(raw) {
-      var command = raw.trim();
+      var command = raw.trim().replace(/\s+/g, " ");
       if (!command) return;
 
       history.push(command);
       historyIndex = history.length;
+      suggestionIndex = -1;
       echo(command);
 
       var key = command.toLowerCase();
 
       if (key === "clear") {
+        printToken += 1;
         output.innerHTML = "";
+        output.setAttribute("aria-live", "polite");
+        var live = document.getElementById("shell-live");
+        if (live) live.textContent = "Console cleared. " + welcome;
         printLine(welcome, "shell-muted");
         return;
       }
@@ -473,8 +531,61 @@
         return;
       }
 
+      if (key === "rm -rf /" || key === "rm -rf /*") {
+        printLines(["nice try. This shell is read-only, and the site still needs its files."], "shell-err");
+        return;
+      }
+
       if (key.indexOf("sudo ") === 0) {
-        printLines(["sudo: this shell is read-only — but production access stays tightly controlled."], "shell-err");
+        printLines(["sudo: this shell is read-only.", "Production access stays tightly controlled."], "shell-err");
+        return;
+      }
+
+      if (key === "cat resume.pdf") {
+        printLines(["nice try. Use the download button — it is a real PDF."], "shell-out");
+        return;
+      }
+
+      if (key === "vim" || key === "vi") {
+        printLines(["vim: to leave, type :q — then remember this shell is read-only."], "shell-out");
+        return;
+      }
+
+      if (key === "coffee" || key === "make coffee") {
+        printLines(["coffee: starting... done. No dependency required."], "shell-ok");
+        return;
+      }
+
+      if (key === "42") {
+        printLines(["The answer. Now back to the infrastructure."], "shell-ok");
+        return;
+      }
+
+      if (key === "exit" || key === "logout") {
+        printLines(["You can scroll up instead — the console will be here."], "shell-out");
+        return;
+      }
+
+      if (key === "kubectl get pods" || key === "kubectl get pods -n cortex-xdr") {
+        printLines(podLines, "shell-out");
+        return;
+      }
+
+      if (key.indexOf("kubectl") === 0) {
+        printLines(["kubectl: try \"kubectl get pods\"."], "shell-out");
+        return;
+      }
+
+      if (key === "terraform plan") {
+        printLines([
+          "Refreshing Terraform state in-memory prior to plan...",
+          "No changes. Your infrastructure matches the configuration."
+        ], "shell-out");
+        return;
+      }
+
+      if (key.indexOf("terraform") === 0) {
+        printLines(["terraform: try \"terraform plan\"."], "shell-out");
         return;
       }
 
@@ -483,12 +594,17 @@
         return;
       }
 
-      if (key === "cat resume.pdf") {
-        printLines(["nice try. use the download button — it is a real PDF."], "shell-out");
-        return;
-      }
+      var first = key.split(" ")[0];
+      var suggestion = commandNames.filter(function (name) {
+        return name.indexOf(first) === 0 && name !== key;
+      })[0];
 
-      printLines(["command not found: " + command + ". Type \"help\"."], "shell-err");
+      printLines([
+        "command not found: " + command,
+        suggestion
+          ? "did you mean \"" + suggestion + "\"? Type help for the full list."
+          : "Type help for the list of commands."
+      ], "shell-err");
     }
 
     form.addEventListener("submit", function (event) {
@@ -508,6 +624,17 @@
         event.preventDefault();
         historyIndex = Math.min(history.length, historyIndex + 1);
         input.value = history[historyIndex] || "";
+      } else if (event.key === "Tab") {
+        var value = input.value.trim().toLowerCase();
+        var options = value
+          ? commandNames.filter(function (name) { return name.indexOf(value) === 0; })
+          : commandNames;
+        if (!options.length) return;
+        event.preventDefault();
+        suggestionIndex = (suggestionIndex + 1) % options.length;
+        input.value = options[suggestionIndex];
+      } else {
+        suggestionIndex = -1;
       }
     });
 
@@ -522,6 +649,211 @@
 
     output.addEventListener("click", function () {
       if (!window.getSelection().toString()) input.focus();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        var shell = input.closest(".shell");
+        if (shell) shell.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+        input.focus();
+      }
+    });
+  })();
+
+  /* ---------------------------------------------------------
+     Skills explorer — trace a tool through the work
+     --------------------------------------------------------- */
+  (function initTechExplorer() {
+    var result = document.getElementById("tech-result");
+    var title = document.getElementById("tech-result-title");
+    var body = document.getElementById("tech-result-body");
+    var buttons = Array.prototype.slice.call(document.querySelectorAll(".tech[data-tech]"));
+    if (!result || !title || !body || !buttons.length) return;
+
+    var workList = document.getElementById("work-list");
+    var project = document.getElementById("project-monitoring");
+    var prompt = "Select a technology above to trace it through the experience and project sections.";
+
+    var index = {
+      azure: { label: "Azure", matches: [
+        { id: "work-landing-zones", label: "Azure Data Landing Zones" },
+        { id: "work-cortex-xdr", label: "Cortex XDR on AKS" }
+      ] },
+      kubernetes: { label: "Kubernetes (AKS)", matches: [
+        { id: "work-cortex-xdr", label: "Cortex XDR on AKS" },
+        { id: "project-monitoring", label: "Cloud Native Monitoring Application (Minikube)" }
+      ] },
+      docker: { label: "Docker", matches: [
+        { id: "project-monitoring", label: "Cloud Native Monitoring Application" }
+      ] },
+      terraform: { label: "Terraform", matches: [
+        { id: "work-landing-zones", label: "Azure Data Landing Zones" },
+        { id: "project-monitoring", label: "Cloud Native Monitoring Application" }
+      ] },
+      "landing-zone": { label: "Azure Data Landing Zones", matches: [
+        { id: "work-landing-zones", label: "Landing zone provisioning in 40 minutes" }
+      ] },
+      networking: { label: "Networking & VNet peering", matches: [
+        { href: "Anupam-about.html#experience", label: "VNet peering across environments (full role)" }
+      ] },
+      datadog: { label: "Datadog", matches: [
+        { id: "work-datadog", label: "Datadog dashboards and alerts" }
+      ] },
+      alerting: { label: "Alerting & dashboards", matches: [
+        { id: "work-datadog", label: "Datadog dashboards and alerts" }
+      ] },
+      prometheus: { label: "Prometheus", matches: [] },
+      python: { label: "Python", matches: [
+        { id: "work-automation", label: "RBAC migration and BlackDuck reports" },
+        { id: "project-monitoring", label: "Cloud Native Monitoring Application" }
+      ] },
+      bash: { label: "Bash", matches: [] },
+      fastapi: { label: "FastAPI", matches: [] },
+      rest: { label: "REST APIs", matches: [] },
+      git: { label: "Git", matches: [] },
+      "azure-devops": { label: "Azure DevOps", matches: [] },
+      cicd: { label: "CI/CD pipelines", matches: [
+        { id: "project-monitoring", label: "Jenkins deployment pipeline" }
+      ] },
+      linux: { label: "Linux", matches: [] },
+      rbac: { label: "RBAC", matches: [
+        { id: "work-automation", label: "RBAC migration automation" }
+      ] },
+      incident: { label: "Incident response", matches: [] }
+    };
+
+    function reset() {
+      buttons.forEach(function (button) {
+        button.classList.remove("is-active");
+        button.setAttribute("aria-pressed", "false");
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".is-match"), function (el) {
+        el.classList.remove("is-match");
+      });
+      if (workList) workList.classList.remove("is-exploring");
+    }
+
+    function render(entry) {
+      body.innerHTML = "";
+      title.textContent = entry.label;
+
+      if (!entry.matches.length) {
+        var empty = document.createElement("p");
+        empty.className = "tech-result-empty";
+        empty.textContent = "Part of my toolkit. There isn't a dedicated note about it on this page yet.";
+        body.appendChild(empty);
+        return;
+      }
+
+      var list = document.createElement("ul");
+      list.className = "tech-result-list";
+
+      entry.matches.forEach(function (match) {
+        var item = document.createElement("li");
+        if (match.id) {
+          var el = document.getElementById(match.id);
+          if (el) {
+            el.classList.add("is-match");
+            var details = el.querySelector("details");
+            if (details) details.open = true;
+          }
+        }
+        var link = document.createElement("a");
+        link.href = match.href || "#" + match.id;
+        link.textContent = match.label;
+        link.addEventListener("click", function () {
+          if (match.id !== "project-monitoring") return;
+          var panel = document.getElementById("project-details-monitoring");
+          var toggle = document.querySelector(".project-toggle");
+          if (panel) panel.hidden = false;
+          if (toggle) toggle.setAttribute("aria-expanded", "true");
+        });
+        item.appendChild(link);
+        list.appendChild(item);
+      });
+
+      body.appendChild(list);
+      if (workList) workList.classList.add("is-exploring");
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var entry = index[button.getAttribute("data-tech")];
+        if (!entry) return;
+
+        var wasActive = button.classList.contains("is-active");
+        reset();
+
+        if (wasActive) {
+          title.textContent = "Where this shows up";
+          body.innerHTML = '<p class="tech-result-empty">' + prompt + "</p>";
+          return;
+        }
+
+        button.classList.add("is-active");
+        button.setAttribute("aria-pressed", "true");
+        render(entry);
+      });
+    });
+  })();
+
+  /* ---------------------------------------------------------
+     Project build notes
+     --------------------------------------------------------- */
+  (function initProjectCards() {
+    Array.prototype.forEach.call(document.querySelectorAll(".project-card"), function (card) {
+      var toggle = card.querySelector(".project-toggle");
+      var details = card.querySelector(".project-details");
+      if (!toggle || !details) return;
+
+      function setOpen(open) {
+        details.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+        card.classList.toggle("is-open", open);
+      }
+
+      toggle.addEventListener("click", function (event) {
+        event.stopPropagation();
+        setOpen(details.hidden);
+      });
+
+      card.addEventListener("click", function (event) {
+        if (event.target.closest("a, button, .project-details")) return;
+        if (window.getSelection().toString()) return;
+        setOpen(details.hidden);
+      });
+    });
+  })();
+
+  /* ---------------------------------------------------------
+     Clickable architecture diagrams
+     --------------------------------------------------------- */
+  (function initDiagrams() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-diagram]"), function (diagram) {
+      var note = diagram.querySelector("[data-node-info]") ||
+        (diagram.parentElement && diagram.parentElement.querySelector("[data-node-info]"));
+      var nodes = Array.prototype.slice.call(diagram.querySelectorAll("[data-node]"));
+      if (!note || !nodes.length) return;
+
+      var defaultText = note.textContent;
+
+      nodes.forEach(function (node) {
+        node.addEventListener("click", function () {
+          var wasActive = node.getAttribute("aria-pressed") === "true";
+          nodes.forEach(function (other) {
+            other.setAttribute("aria-pressed", "false");
+            other.classList.remove("is-active");
+          });
+          if (wasActive) {
+            note.textContent = defaultText;
+            return;
+          }
+          node.setAttribute("aria-pressed", "true");
+          node.classList.add("is-active");
+          note.textContent = node.getAttribute("data-info") || defaultText;
+        });
+      });
     });
   })();
 
