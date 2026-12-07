@@ -4,10 +4,10 @@ Personal portfolio for Anupam Uppuluri, Site Reliability Engineer / DevOps Engin
 
 ## Structure
 
-- `index.html` — single-page portfolio: hero, about, experience, skills, projects, education, contact.
+- `index.html` — single-page portfolio: hero, kinetic marquee, about, experience, skills, projects, interactive console, education, contact.
 - `Anupam-about.html` — full profile with complete role history.
-- `styles.css` — shared design system (dark theme, responsive down to small mobile) with DevOps-flavoured motion: CI/CD pipeline animation, terminal line reveal, timeline flow and hover micro-interactions.
-- `js/scripts.js` — vanilla JS: mobile navigation, scroll progress, reveal animations, count-up metrics, active section highlighting.
+- `styles.css` — shared design system (dark theme, responsive down to small mobile) with editorial serif accents, film grain, oversized section numerals, a kinetic marquee, CI/CD pipeline animation, terminal line reveal, timeline flow and hover micro-interactions.
+- `js/scripts.js` — vanilla JS: mobile navigation, scroll progress, reveal animations, count-up metrics, active section highlighting, an interactive hero topology canvas and a read-only command shell.
 - `assets/Anupam_Uppuluri_Resume.pdf` — downloadable resume.
 
 ## Editing content

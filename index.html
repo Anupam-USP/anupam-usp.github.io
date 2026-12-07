@@ -18,7 +18,7 @@
 <link rel="icon" href="images/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="styles.css" rel="stylesheet">
 <script src="js/scripts.js" defer></script>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
@@ -46,6 +46,7 @@
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
+      <a href="#console">Console</a>
       <a href="#contact" class="nav-cta">Contact</a>
       <a href="assets/Anupam_Uppuluri_Resume.pdf" class="nav-resume" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
@@ -58,10 +59,11 @@
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
     <span class="hero-scan" aria-hidden="true"></span>
+    <canvas class="topology" aria-hidden="true"></canvas>
     <div class="container hero-inner">
       <div class="hero-copy">
         <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> SRE / DevOps Engineer · Bangalore, India</p>
-        <h1 id="hero-title">Reliable <span class="gradient-text">cloud infrastructure</span>, automated end to end.</h1>
+        <h1 id="hero-title"><span class="serif-accent">Reliable</span> <span class="gradient-text">cloud infrastructure</span>, automated end to end.</h1>
         <p class="lede">
           I'm Anupam Uppuluri, a Site Reliability Engineer with 3 years of experience in cloud
           infrastructure, infrastructure automation and production systems on Azure. I build
@@ -134,11 +136,27 @@
     </div>
   </section>
 
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-row">
+      <div class="marquee-track">
+        <span>Reliability</span><i>&#10022;</i><span class="outline">Automation</span><i>&#10022;</i><span>Observability</span><i>&#10022;</i><span class="outline">Kubernetes</span><i>&#10022;</i><span>Terraform</span><i>&#10022;</i><span class="outline">Incident response</span><i>&#10022;</i>
+        <span>Reliability</span><i>&#10022;</i><span class="outline">Automation</span><i>&#10022;</i><span>Observability</span><i>&#10022;</i><span class="outline">Kubernetes</span><i>&#10022;</i><span>Terraform</span><i>&#10022;</i><span class="outline">Incident response</span><i>&#10022;</i>
+      </div>
+    </div>
+    <div class="marquee-row marquee-row-alt">
+      <div class="marquee-track reverse">
+        <span>SLOs</span><i>&middot;</i><span>CI/CD</span><i>&middot;</i><span>AKS</span><i>&middot;</i><span>Datadog</span><i>&middot;</i><span>Prometheus</span><i>&middot;</i><span>RBAC</span><i>&middot;</i><span>Terraform</span><i>&middot;</i><span>Incident response</span><i>&middot;</i>
+        <span>SLOs</span><i>&middot;</i><span>CI/CD</span><i>&middot;</i><span>AKS</span><i>&middot;</i><span>Datadog</span><i>&middot;</i><span>Prometheus</span><i>&middot;</i><span>RBAC</span><i>&middot;</i><span>Terraform</span><i>&middot;</i><span>Incident response</span><i>&middot;</i>
+      </div>
+    </div>
+  </div>
+
   <section class="section" id="about" aria-labelledby="about-title">
     <div class="container">
       <div class="section-head reveal">
+        <span class="section-index" aria-hidden="true">01</span>
         <p class="kicker">About</p>
-        <h2 id="about-title">Reliability is an engineering discipline, not a firefighting habit.</h2>
+        <h2 id="about-title">Reliability is an engineering discipline, <em class="serif-accent">not a firefighting habit.</em></h2>
       </div>
 
       <div class="about-grid">
@@ -185,8 +203,9 @@
   <section class="section" id="experience" aria-labelledby="experience-title">
     <div class="container">
       <div class="section-head reveal">
+        <span class="section-index" aria-hidden="true">02</span>
         <p class="kicker">Experience</p>
-        <h2 id="experience-title">Production systems, owned end to end.</h2>
+        <h2 id="experience-title">Production systems, owned <em class="serif-accent">end to end.</em></h2>
         <p class="section-sub">Three years across data platforms and site reliability at Carl Zeiss India.</p>
       </div>
 
@@ -233,8 +252,9 @@
   <section class="section" id="skills" aria-labelledby="skills-title">
     <div class="container">
       <div class="section-head reveal">
+        <span class="section-index" aria-hidden="true">03</span>
         <p class="kicker">Skills</p>
-        <h2 id="skills-title">The stack I run in production.</h2>
+        <h2 id="skills-title">The stack I run <em class="serif-accent">in production.</em></h2>
         <p class="section-sub">Cloud-native tooling chosen for repeatability, visibility and low operational drag.</p>
       </div>
 
@@ -318,8 +338,9 @@
   <section class="section" id="projects" aria-labelledby="projects-title">
     <div class="container">
       <div class="section-head reveal">
+        <span class="section-index" aria-hidden="true">04</span>
         <p class="kicker">Projects</p>
-        <h2 id="projects-title">Built to be reproduced.</h2>
+        <h2 id="projects-title">Built to be <em class="serif-accent">reproduced.</em></h2>
         <p class="section-sub">Hands-on work that turned manual deployment into a pipeline.</p>
       </div>
 
@@ -363,11 +384,51 @@
     </div>
   </section>
 
+  <section class="section console-section" id="console" aria-labelledby="console-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-index" aria-hidden="true">05</span>
+        <p class="kicker">Console</p>
+        <h2 id="console-title">Poke around. <em class="serif-accent">No login required.</em></h2>
+        <p class="section-sub">A small read-only shell with my resume loaded. Type <code>help</code> or tap a command.</p>
+      </div>
+
+      <div class="shell reveal">
+        <div class="shell-bar">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-amber"></span>
+          <span class="dot dot-green"></span>
+          <span class="terminal-title">anupam@portfolio: ~</span>
+          <span class="shell-status"><span class="live-dot" aria-hidden="true"></span> shell ready</span>
+        </div>
+        <div class="shell-body" id="shell-output" aria-live="polite" aria-label="Console output">
+          <div class="shell-line shell-muted">Welcome. This is a read-only shell — try whoami, skills, experience or contact.</div>
+        </div>
+        <form class="shell-form" id="shell-form" autocomplete="off">
+          <label class="shell-prompt" for="shell-command">$</label>
+          <input id="shell-command" class="shell-input-field" type="text" name="command" placeholder="help" aria-label="Shell command" spellcheck="false" autocapitalize="off" autocorrect="off">
+          <button class="shell-send" type="submit" aria-label="Run command">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+        </form>
+        <div class="shell-chips" aria-label="Suggested commands">
+          <button type="button" data-cmd="whoami">whoami</button>
+          <button type="button" data-cmd="skills">skills</button>
+          <button type="button" data-cmd="experience">experience</button>
+          <button type="button" data-cmd="projects">projects</button>
+          <button type="button" data-cmd="contact">contact</button>
+          <button type="button" data-cmd="clear">clear</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="education" aria-labelledby="education-title">
     <div class="container">
       <div class="section-head reveal">
+        <span class="section-index" aria-hidden="true">06</span>
         <p class="kicker">Education &amp; Certification</p>
-        <h2 id="education-title">Foundations.</h2>
+        <h2 id="education-title"><span class="serif-accent">Foundations.</span></h2>
       </div>
 
       <div class="two-col">
@@ -403,7 +464,7 @@
       <div class="contact-panel reveal">
         <div class="contact-copy">
           <p class="kicker">Contact</p>
-          <h2 id="contact-title">Let's talk about reliability, automation, or your next platform.</h2>
+          <h2 id="contact-title">Let's talk about reliability, automation, or <em class="serif-accent">your next platform.</em></h2>
           <p class="section-sub">
             I'm happy to discuss SRE and DevOps roles, infrastructure design, or the automation
             that removes toil from your on-call rotation.
@@ -467,6 +528,7 @@
     <ul class="footer-links">
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#console">Console</a></li>
       <li><a href="assets/Anupam_Uppuluri_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
       <li><a href="https://www.linkedin.com/in/anupam-usp" target="_blank" rel="noopener">LinkedIn</a></li>
     </ul>
