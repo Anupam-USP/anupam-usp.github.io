@@ -363,7 +363,7 @@
         "  whoami        who I am",
         "  impact        a few things I have improved",
         "  automation    work I have automated",
-        "  skills        tools I run in production",
+        "  skills        tools I use at work",
         "  experience    where I have worked",
         "  projects      things I have built",
         "  contact       how to reach me",
@@ -411,7 +411,7 @@
       ls: ["about.md   experience/   skills.txt   projects/   resume.pdf"],
       pwd: ["/home/anupam/portfolio"],
       uptime: ["3 years on Azure · site reliability and DevOps"],
-      hire: ["Access granted. Let's talk: ianupam1509@gmail.com · linkedin.com/in/anupam-usp"]
+      hire: ["Sure, let's talk: ianupam1509@gmail.com · linkedin.com/in/anupam-usp"]
     };
 
     function trimOutput() {
